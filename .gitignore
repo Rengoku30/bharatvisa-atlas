@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Production build & caches
+dist/
+.vite/
+*.local
+
+# Environment & secrets (keep strictly local)
+.env
+.env.*
+!.env.example
+
+# Vercel local project metadata
+.vercel/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+.vercel
