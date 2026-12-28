@@ -259,23 +259,27 @@ export const CountryDossierDrawer: React.FC<CountryDossierDrawerProps> = ({
       </div>
 
       {/* Spacious Scrollable Body */}
-      <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6">
+      <div className="flex-1 space-y-6 overflow-y-auto px-5 pb-10 pt-5 lg:px-6 lg:py-6">
         {/* TAB 1: OVERVIEW, PORTALS & TOURIST */}
         {activeTab === 'overview' && (
           <div className="space-y-6">
-            {/* Clean 3-Stat Row */}
-            <div className="grid grid-cols-3 gap-3">
+            {/* Clean 3-Stat Row: 2+1 spacious grid on mobile (zero truncation!), 3-col on desktop */}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <StatCard
                 label="Tourist Fee"
                 value={country.touristFeeInr === 0 ? 'Free' : formatInr(country.touristFeeInr)}
                 sub={country.touristFeeLocal}
               />
               <StatCard label="Processing" value={country.processingTime} sub="Typical average" />
-              <StatCard
-                label="Flight from India"
-                value={country.deepDive?.flightHoursFromIndia.split('(')[0].trim() ?? country.region}
-                sub={country.deepDive ? 'Approx. duration' : 'Region'}
-              />
+              <div className="col-span-2 sm:col-span-1">
+                <StatCard
+                  label="Flight / Region"
+                  value={
+                    country.deepDive?.flightHoursFromIndia.split('(')[0].trim() ?? country.region
+                  }
+                  sub={country.deepDive ? 'Approx. flight from India' : 'World region'}
+                />
+              </div>
             </div>
 
             {country.deepDive && (
@@ -296,7 +300,7 @@ export const CountryDossierDrawer: React.FC<CountryDossierDrawerProps> = ({
                 </h3>
                 <button
                   onClick={() => setShowScamTips((s) => !s)}
-                  className="no-print flex items-center gap-1.5 rounded-full border border-[#F29F3D]/40 bg-[#F29F3D]/10 px-3 py-1 text-xs font-medium text-[#F29F3D] hover:bg-[#F29F3D]/20"
+                  className="no-print flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#F29F3D]/40 bg-[#F29F3D]/10 px-3 py-1 text-xs font-medium text-[#F29F3D] hover:bg-[#F29F3D]/20"
                 >
                   <AlertTriangle className="h-3.5 w-3.5" />
                   {showScamTips ? 'Hide Alert' : 'Scam Shield'}
@@ -320,8 +324,8 @@ export const CountryDossierDrawer: React.FC<CountryDossierDrawerProps> = ({
                     rel="noopener noreferrer"
                     className="flex items-center justify-between gap-4 rounded-2xl border border-[#F7F3EB]/12 bg-[#071E22]/75 p-4 transition hover:border-[#F29F3D]/60"
                   >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                             portal.tier === 'official'
@@ -337,7 +341,7 @@ export const CountryDossierDrawer: React.FC<CountryDossierDrawerProps> = ({
                               ? 'Authorized Partner (VAC)'
                               : 'Third-Party Concierge'}
                         </span>
-                        <span className="truncate text-xs text-[#B4C6C4]">
+                        <span className="break-all text-xs text-[#B4C6C4]">
                           {getOfficialDomainBadge(portal.url)}
                         </span>
                       </div>
@@ -670,29 +674,29 @@ export const CountryDossierDrawer: React.FC<CountryDossierDrawerProps> = ({
                 </span>
               </div>
               <div className="mt-4 space-y-2.5 text-sm">
-                <div className="flex justify-between">
+                <div className="flex items-start justify-between gap-3">
                   <span className="text-[#B4C6C4]">Official Visa Fee</span>
-                  <span className="font-semibold text-[#F7F3EB]">
+                  <span className="shrink-0 font-semibold text-[#F7F3EB]">
                     {formatInr(costBreakdown.visaFee)}
                   </span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex items-start justify-between gap-3">
                   <span className="text-[#B4C6C4]">VAC / SEVIS / APS / Licensing</span>
-                  <span className="font-semibold text-[#F7F3EB]">
+                  <span className="shrink-0 font-semibold text-[#F7F3EB]">
                     {formatInr(costBreakdown.vacService)}
                   </span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex items-start justify-between gap-3">
                   <span className="text-[#B4C6C4]">Mandatory Health Insurance / IHS</span>
-                  <span className="font-semibold text-[#F7F3EB]">
+                  <span className="shrink-0 font-semibold text-[#F7F3EB]">
                     {formatInr(costBreakdown.insurance)}
                   </span>
                 </div>
-                <div className="flex justify-between border-t border-[#F7F3EB]/12 pt-3">
+                <div className="flex items-start justify-between gap-3 border-t border-[#F7F3EB]/12 pt-3">
                   <span className="font-semibold text-[#F7F3EB]">
                     Proof of Funds / Blocked Account / GIC
                   </span>
-                  <span className="font-bold text-[#52B788]">
+                  <span className="shrink-0 font-bold text-[#52B788]">
                     {formatInr(costBreakdown.proofOfFunds)}
                   </span>
                 </div>
@@ -783,10 +787,10 @@ const StatCard: React.FC<{ label: string; value: string; sub: string }> = ({
   value,
   sub,
 }) => (
-  <div className="rounded-2xl border border-[#F7F3EB]/12 bg-[#071E22]/75 p-4">
+  <div className="h-full rounded-2xl border border-[#F7F3EB]/12 bg-[#071E22]/75 p-4">
     <div className="text-xs font-medium text-[#B4C6C4]">{label}</div>
-    <div className="mt-1 text-base font-bold text-[#F7F3EB]">{value}</div>
-    <div className="mt-0.5 truncate text-xs text-[#B4C6C4]/80">{sub}</div>
+    <div className="mt-1 text-base font-bold leading-snug text-[#F7F3EB]">{value}</div>
+    <div className="mt-1 text-xs leading-snug text-[#B4C6C4]/85">{sub}</div>
   </div>
 );
 

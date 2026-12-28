@@ -35,23 +35,23 @@ export const ChecklistHubModal: React.FC<ChecklistHubModalProps> = ({
   }, [checkedItems]);
 
   return (
-    <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#051619]/80 p-4 backdrop-blur-md sm:p-6">
-      <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[#F7F3EB]/18 bg-[#0D2B30] text-[#F7F3EB] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#F7F3EB]/12 px-6 py-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#52B788] text-[#071E22]">
+    <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#051619]/80 p-0 backdrop-blur-md sm:p-6">
+      <div className="flex h-full w-full max-w-2xl flex-col overflow-hidden bg-[#0D2B30] text-[#F7F3EB] shadow-2xl sm:h-auto sm:max-h-[85vh] sm:rounded-3xl sm:border sm:border-[#F7F3EB]/18">
+        <div className="flex items-start justify-between gap-3 border-b border-[#F7F3EB]/12 px-5 py-4 sm:items-center sm:px-6 sm:py-5">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#52B788] text-[#071E22]">
               <CheckSquare className="h-5 w-5" />
             </div>
-            <div>
-              <h2 className="font-display text-xl font-bold">Saved Checklists</h2>
-              <p className="text-sm text-[#B4C6C4]">
+            <div className="min-w-0">
+              <h2 className="font-display text-lg font-bold sm:text-xl">Saved Checklists</h2>
+              <p className="text-xs text-[#B4C6C4] sm:text-sm">
                 Automatically saved across refreshes and browser tabs
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="rounded-xl border border-[#F7F3EB]/15 bg-[#071E22]/70 p-2 text-[#B4C6C4] hover:text-[#F7F3EB]"
+            className="shrink-0 rounded-xl border border-[#F7F3EB]/15 bg-[#071E22]/70 p-2 text-[#B4C6C4] hover:text-[#F7F3EB]"
             aria-label="Close checklists"
           >
             <X className="h-5 w-5" />
