@@ -144,6 +144,7 @@ export const App: React.FC = () => {
         compareCount={compareIso3s.length}
         checklistCount={totalCheckedCount}
         hasSelectedCountry={Boolean(selectedCountry)}
+        activeFilterMatchCount={activeFilterMatchCount}
         onOpenExplore={() => {
           setShowCompare(false);
           setShowChecklists(false);
@@ -263,6 +264,49 @@ export const App: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* Mobile Compact Floating Status Pill above Bottom Nav */}
+      {!selectedCountry && !showExplore && !showCompare && !showChecklists && (
+        <div className="no-print pointer-events-none fixed inset-x-0 bottom-[76px] z-20 flex justify-center px-4 lg:hidden">
+          <div className="pointer-events-auto flex w-full max-w-sm items-center justify-between gap-2 rounded-2xl border border-[#F7F3EB]/14 bg-[#0D2B30]/92 px-4 py-2.5 text-xs shadow-xl backdrop-blur-xl">
+            {isFilteredView ? (
+              <>
+                <span className="flex items-center gap-2 font-semibold text-[#F7F3EB]">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#C782B3]" />
+                  <span>
+                    {smartPreset !== 'none'
+                      ? PRESET_TITLES[smartPreset]
+                      : PROFESSION_META[selectedProfession].shortLabel}{' '}
+                    ({activeFilterMatchCount})
+                  </span>
+                </span>
+                <button
+                  onClick={() => {
+                    setSmartPreset('none');
+                    setLens('visa-ease');
+                  }}
+                  className="font-bold text-[#C782B3]"
+                >
+                  Clear
+                </button>
+              </>
+            ) : (
+              <>
+                <span className="text-[#B4C6C4]">Tap any country on globe</span>
+                <button
+                  onClick={() => {
+                    const de = COUNTRY_BY_ISO3['DEU'];
+                    if (de) handleSelectCountry(de);
+                  }}
+                  className="font-bold text-[#F29F3D]"
+                >
+                  Try Germany →
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Selected Country Dossier Drawer */}
       {selectedCountry && (

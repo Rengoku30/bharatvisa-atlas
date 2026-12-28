@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowLeft,
   Briefcase,
   Calculator,
   Calendar,
@@ -152,24 +153,45 @@ export const CountryDossierDrawer: React.FC<CountryDossierDrawerProps> = ({
   const officialPortal = country.portals[0];
 
   return (
-    <aside className="print-only-panel fixed inset-x-0 bottom-[64px] z-30 flex max-h-[80vh] flex-col rounded-t-3xl border-t border-[#F7F3EB]/18 bg-[#0D2B30]/97 text-[#F7F3EB] shadow-[0_-18px_50px_rgba(4,16,18,0.85)] backdrop-blur-xl lg:inset-x-auto lg:bottom-6 lg:right-6 lg:top-[100px] lg:max-h-none lg:w-[580px] lg:rounded-3xl lg:border">
-      {/* Mobile drag handle */}
-      <div className="no-print mx-auto mt-3 h-1 w-12 rounded-full bg-[#F7F3EB]/25 lg:hidden" />
+    <aside className="print-only-panel fixed inset-0 z-50 flex flex-col bg-[#0D2B30] text-[#F7F3EB] lg:inset-x-auto lg:bottom-6 lg:right-6 lg:top-[100px] lg:z-30 lg:w-[580px] lg:rounded-3xl lg:border lg:border-[#F7F3EB]/18 lg:bg-[#0D2B30]/97 lg:shadow-[0_-18px_50px_rgba(4,16,18,0.85)] lg:backdrop-blur-xl">
+      {/* Mobile Native Back Bar (< 1024px) */}
+      <div className="no-print flex items-center justify-between border-b border-[#F7F3EB]/12 px-4 py-3 lg:hidden">
+        <button
+          onClick={onClose}
+          className="flex items-center gap-2 rounded-xl bg-[#071E22] px-3.5 py-2 text-xs font-bold text-[#F7F3EB]"
+        >
+          <ArrowLeft className="h-4 w-4 text-[#F29F3D]" />
+          <span>Back to Globe</span>
+        </button>
+        {country.iso3 !== 'IND' && (
+          <button
+            onClick={() => onToggleCompare(country.iso3)}
+            className={`flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
+              isCompared
+                ? 'border-[#F29F3D] bg-[#F29F3D] text-[#071E22]'
+                : 'border-[#F7F3EB]/18 bg-[#071E22] text-[#F7F3EB]'
+            }`}
+          >
+            <Scale className="h-3.5 w-3.5" />
+            <span>{isCompared ? 'Compared' : 'Compare'}</span>
+          </button>
+        )}
+      </div>
 
       {/* Spacious Header */}
-      <div className="border-b border-[#F7F3EB]/12 px-6 pb-5 pt-5">
+      <div className="border-b border-[#F7F3EB]/12 px-5 pb-4 pt-4 lg:px-6 lg:pb-5 lg:pt-5">
         <div className="flex items-start justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#071E22] font-display text-base font-bold text-[#F29F3D] ring-1 ring-[#F7F3EB]/15">
+          <div className="flex items-center gap-3.5 lg:gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#071E22] font-display text-sm font-bold text-[#F29F3D] ring-1 ring-[#F7F3EB]/15 lg:h-12 lg:w-12 lg:text-base">
               {country.iso2}
             </div>
             <div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h2 className="font-display text-2xl font-bold tracking-tight text-[#F7F3EB]">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="font-display text-xl font-bold tracking-tight text-[#F7F3EB] lg:text-2xl">
                   {country.name}
                 </h2>
                 <span
-                  className={`rounded-full px-3 py-0.5 text-xs font-semibold ${
+                  className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                     country.visaEase === 'visa-free'
                       ? 'bg-[#52B788]/18 text-[#52B788]'
                       : 'bg-[#F29F3D]/18 text-[#F29F3D]'
@@ -178,13 +200,13 @@ export const CountryDossierDrawer: React.FC<CountryDossierDrawerProps> = ({
                   {country.iso3 === 'IND' ? 'Origin Hub' : getVisaEaseLabel(country.visaEase)}
                 </span>
               </div>
-              <p className="mt-1 text-sm text-[#B4C6C4]">
+              <p className="mt-0.5 text-xs text-[#B4C6C4] lg:mt-1 lg:text-sm">
                 {country.region} · {country.maxStay}
               </p>
             </div>
           </div>
 
-          <div className="no-print flex shrink-0 items-center gap-2">
+          <div className="no-print hidden shrink-0 items-center gap-2 lg:flex">
             {country.iso3 !== 'IND' && (
               <button
                 onClick={() => onToggleCompare(country.iso3)}
@@ -208,33 +230,31 @@ export const CountryDossierDrawer: React.FC<CountryDossierDrawerProps> = ({
           </div>
         </div>
 
-        {/* Clean Quick Action + Tab Row */}
-        <div className="no-print mt-5 flex items-center justify-between gap-2 overflow-x-auto">
-          <div className="flex gap-1.5">
-            {[
-              { id: 'overview' as const, label: 'Overview', icon: Info },
-              { id: 'student' as const, label: 'Student', icon: GraduationCap },
-              { id: 'work' as const, label: 'Work by Job', icon: Briefcase },
-              { id: 'cost-checklist' as const, label: 'Cost & Checklist', icon: Calculator },
-            ].map((tab) => {
-              const Icon = tab.icon;
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-                    active
-                      ? 'bg-[#F29F3D] text-[#071E22]'
-                      : 'bg-[#071E22]/65 text-[#B4C6C4] hover:bg-[#13383F] hover:text-[#F7F3EB]'
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
+        {/* 2x2 Grid on Mobile (All 4 visible at once, zero horizontal scroll!) | Single row on Desktop */}
+        <div className="no-print mt-4 grid grid-cols-2 gap-2 lg:mt-5 lg:flex lg:gap-1.5">
+          {[
+            { id: 'overview' as const, label: 'Overview', icon: Info },
+            { id: 'student' as const, label: 'Student', icon: GraduationCap },
+            { id: 'work' as const, label: 'Work by Job', icon: Briefcase },
+            { id: 'cost-checklist' as const, label: 'Cost & Checklist', icon: Calculator },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-semibold transition lg:justify-start lg:px-3.5 lg:py-2 ${
+                  active
+                    ? 'bg-[#F29F3D] text-[#071E22]'
+                    : 'bg-[#071E22]/70 text-[#B4C6C4] hover:bg-[#13383F] hover:text-[#F7F3EB]'
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -502,19 +522,19 @@ export const CountryDossierDrawer: React.FC<CountryDossierDrawerProps> = ({
               </div>
             ) : (
               <>
-                {/* Spacious Profession Selector */}
+                {/* Spacious Profession Selector: 2-column grid on mobile, wrap on desktop */}
                 <div>
                   <div className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#B4C6C4]">
                     Select a Top Indian Job Track in {country.name}
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="grid grid-cols-2 gap-2 lg:flex lg:flex-wrap">
                     {country.deepDive.jobs.map((job) => {
                       const active = activeJob?.professionId === job.professionId;
                       return (
                         <button
                           key={job.professionId}
                           onClick={() => setSelectedJobId(job.professionId)}
-                          className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                          className={`rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition lg:py-2 ${
                             active
                               ? 'border-[#F29F3D] bg-[#F29F3D] text-[#071E22]'
                               : 'border-[#F7F3EB]/15 bg-[#071E22]/70 text-[#F7F3EB] hover:border-[#F29F3D]/50'
