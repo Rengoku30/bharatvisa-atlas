@@ -3,7 +3,7 @@
 An interactive **3D rotating globe** web application showing global visa pathways for **Indian passport holders** across **~195 countries**, complete with **30 deep-dive Student & Work-by-Profession dossiers**, official vs. third-party portal transparency, backwards intake/move planners, and INR cost estimators.
 
 ### Live Demo
-**[https://bharatvisa-atlas.vercel.app](https://bharatvisa-atlas.vercel.app)**
+**[https://rengoku30.github.io/bharatvisa-atlas/](https://rengoku30.github.io/bharatvisa-atlas/)**
 
 ---
 
@@ -62,7 +62,7 @@ npm run build  # TypeScript check + Vite production bundle
 - **Frontend**: React 19, TypeScript, Vite, Tailwind CSS v4
 - **3D Visualization**: `globe.gl`, `three`, `topojson-client`, `world-atlas`
 - **Icons & Testing**: `lucide-react`, `vitest`
-- **Deployment**: Vercel
+- **Deployment**: GitHub Pages (via GitHub Actions)
 
 ---
 
